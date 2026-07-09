@@ -9,6 +9,9 @@ New features:
 - Generate favicons internally, using Vips and ImageMagick
 
 Fixes and improvements:
+- Don't manipulate DOM if resource is AJAX response
+- Re-add DOCTYPE to cached HTML in case it gets stripped
+- Fix new warmup task being created when run was in progress
 - Add concurrency and delay options to cache warmup crawler
 - Avoid popup response showing briefly before AJAX submit with redirect
 - Preconnect to Cloudflare for loading Turnstile challenges
