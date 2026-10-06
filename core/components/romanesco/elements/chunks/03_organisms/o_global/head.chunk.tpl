@@ -34,7 +34,7 @@
 [[If?
     &subject=`[[++theme_font_page]][[++theme_font_header]]`
     &operator=`notempty`
-    &then=`[[++theme_font_header]][[++theme_font_page:prepend=`[[++theme_font_header:notempty=`&family=`]]`]]`
+    &then=`[[++theme_font_header]][[++theme_font_page:prepend=`[[++theme_font_header:notempty=`&family&#61;`]]`]]`
     &toPlaceholder=`load_google_fonts`
 ]]
 [[[[If?
