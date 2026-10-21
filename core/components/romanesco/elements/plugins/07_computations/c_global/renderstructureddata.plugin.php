@@ -280,6 +280,11 @@ switch ($modx->event->name) {
         $graph = &$romanesco->structuredData;
         $data = $romanesco->getSchemaOptions();
 
+        // Check if content type is text/html, and not an AJAX response
+        if (!in_array($modx->resource->get('content_type'), [1,11]) || $_REQUEST['mode'] == 'ajax') {
+            break;
+        }
+
         // Load custom data (runsnippet doesn't run if snippet doesn't snip)
         $modx->runSnippet('structuredDataTheme', ['data' => $data]);
 

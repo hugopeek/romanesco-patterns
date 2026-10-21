@@ -22,6 +22,12 @@ switch ($modx->event->name) {
 
     case 'OnWebPagePrerender':
 
+        // Check if content type is text/html, and not an AJAX response
+        if (!in_array($modx->resource->get('content_type'), [1,11]) || $_REQUEST['mode'] == 'ajax') {
+            break;
+        }
+
+        // Check if reading time is available
         if ($modx->resource->getTVValue('reading_time')) {
             break;
         }

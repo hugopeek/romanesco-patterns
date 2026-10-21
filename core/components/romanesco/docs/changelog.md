@@ -9,6 +9,9 @@ New features:
 - Generate favicons internally, using Vips and ImageMagick
 
 Fixes and improvements:
+- Avoid HtmlPageDOM plugins messing up non-HTML output
+- Fix checkbox variant placeholder in fbSelectOptionRow
+- Fix header font output modifier failing after latest parser update
 - Don't manipulate DOM if resource is AJAX response
 - Re-add DOCTYPE to cached HTML in case it gets stripped
 - Fix new warmup task being created when run was in progress

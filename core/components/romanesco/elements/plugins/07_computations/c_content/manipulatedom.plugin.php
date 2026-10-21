@@ -27,6 +27,11 @@ use Wa72\HtmlPageDom\HtmlPageCrawler;
 
 switch ($modx->event->name) {
     case 'OnWebPagePrerender':
+        // Check if content type is text/html, and not an AJAX response
+        if (!in_array($modx->resource->get('content_type'), [1,11]) || $_REQUEST['mode'] == 'ajax') {
+            break;
+        }
+
         $start = null;
         if ($debug = $modx->getOption('debug', null, false)) {
             $start = microtime(true);
@@ -63,11 +68,6 @@ switch ($modx->event->name) {
             } else {
                 $cacheFlag = true;
             }
-        }
-
-        // Check if content type is text/html, and not an AJAX response
-        if (!in_array($modx->resource->get('content_type'), [1,11]) || $_REQUEST['mode'] == 'ajax') {
-            break;
         }
 
         // Feed output to HtmlPageDom
