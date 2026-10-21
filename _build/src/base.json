@@ -222,7 +222,8 @@
                                 {"name": "a_nav_tabs"},
                                 {"name": "a_nav_steps"},
                                 {"name": "a_nav_toc"},
-                                {"name": "a_nav_external"}
+                                {"name": "a_nav_external"},
+                                {"name": "a_nav_llms"}
                             ]
                         },{
                             "name": "a_presentation",

@@ -4,6 +4,7 @@
 Released on ...
 
 New features:
+- Add patterns for generating llms.txt
 - Add sidebar-content-sidebar layout to ContentBlocks
 - Add Breakout Box layout to ContentBlocks
 - Generate favicons internally, using Vips and ImageMagick

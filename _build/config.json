@@ -422,6 +422,9 @@
                                 },
                                 {
                                     "name": "a_nav_external"
+                                },
+                                {
+                                    "name": "a_nav_llms"
                                 }
                             ]
                         },
@@ -1171,6 +1174,10 @@
                 },
                 {
                     "name": "a_nav_external",
+                    "parent": "a_navigation"
+                },
+                {
+                    "name": "a_nav_llms",
                     "parent": "a_navigation"
                 },
                 {
@@ -10236,6 +10243,36 @@
                         }
                     ],
                     "category": "a_nav_external"
+                },
+                {
+                    "name": "llmsNavParent",
+                    "description": "Markdown H2 section with linked header and list of child pages.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "a_nav_llms"
+                },
+                {
+                    "name": "llmsNavItem",
+                    "description": "Template for child page list items.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "a_nav_llms"
                 },
                 {
                     "name": "neighborNavItemPrev",

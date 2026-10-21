@@ -165,6 +165,7 @@ categories:
           - name: a_nav_steps
           - name: a_nav_toc
           - name: a_nav_external
+          - name: a_nav_llms
       - name: a_presentation
         children:
           - name: a_pres_table
@@ -6033,6 +6034,22 @@ chunks:
       - name: elementPreview
         value: ''
     category: a_nav_external
+  - name: llmsNavParent
+    description: 'Markdown H2 section with linked header and list of child pages.'
+    properties:
+      - name: elementStatus
+        value: solid
+      - name: elementPreview
+        value: ''
+    category: a_nav_llms
+  - name: llmsNavItem
+    description: 'Template for child page list items.'
+    properties:
+      - name: elementStatus
+        value: solid
+      - name: elementPreview
+        value: ''
+    category: a_nav_llms
   - name: neighborNavItemPrev
     description: ''
     properties:

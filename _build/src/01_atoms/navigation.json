@@ -32,6 +32,9 @@
                 },{
                     "name": "a_nav_external",
                     "parent": "a_navigation"
+                },{
+                    "name": "a_nav_llms",
+                    "parent": "a_navigation"
                 }
             ]
         }
