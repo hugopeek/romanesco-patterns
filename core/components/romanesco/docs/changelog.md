@@ -10,6 +10,7 @@ New features:
 - Generate favicons internally, using Vips and ImageMagick
 
 Fixes and improvements:
+- Add check if AjaxUpload is installed before using Remove hook
 - Avoid HtmlPageDOM plugins messing up non-HTML output
 - Fix checkbox variant placeholder in fbSelectOptionRow
 - Fix header font output modifier failing after latest parser update
