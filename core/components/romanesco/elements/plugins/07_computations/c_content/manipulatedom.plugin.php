@@ -98,6 +98,17 @@ switch ($modx->event->name) {
             ;
         }
 
+        // Adjust pusher container for nag + sticky menu
+        $dom->filter('#header')
+            ->each(function (HtmlPageCrawler $header) {
+                if (str_contains($header->getInnerHtml(), 'ui nags') == true) {
+                    $header->addClass('with notification');
+                    $header->filter('.sticky.menu')->addClass('native');
+                    $header->closest('.pusher')->addClass('overflowing');
+                }
+            })
+        ;
+
         // Add header classes to HTML headings
         $dom->filter('h1:not(.header):not(.title)')->addClass('ui header');
         $dom->filter('h2:not(.header):not(.title)')->addClass('ui header');
@@ -307,6 +318,7 @@ switch ($modx->event->name) {
             })
         ;
 
+        // Mirror grid padding in lightbox image
         $dom->filter('.ui.grid')
             ->each(function(HtmlPageCrawler $grid) {
                 if ($grid->matches('[class*="very relaxed"]')) {

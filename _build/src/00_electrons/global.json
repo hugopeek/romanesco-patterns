@@ -7,7 +7,7 @@
                     "name": "background_availability",
                     "description": "Where would you like to be able to use this background?",
                     "type": "checkbox",
-                    "inputOptionValues": "In page headers==header||In ContentBlocks layouts==content||In footer CTAs==footer-cta||In page footers==footer",
+                    "inputOptionValues": "In page headers==header||In ContentBlocks layouts==content||In footer CTAs==footer-cta||In page footers==footer||In notification bars==notification",
                     "defaultValue": "header||content||footer-cta||footer",
                     "properties": [
                         {

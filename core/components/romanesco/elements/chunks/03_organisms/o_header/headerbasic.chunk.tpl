@@ -17,6 +17,13 @@
 
 <header id="header" class="[[+hero:eq=`0`:then=`without hero`]] [[++navbar_sticky:eq=`0`:then=`non-stick`]]">
     [[[[If?
+        &subject=`[[++header_notifications]]`
+        &operator=`is`
+        &operand=`1`
+        &then=`$notificationBarOuter`
+    ]]]]
+
+    [[[[If?
         &subject=`masthead`
         &operator=`iselement`
         &operand=`chunk`

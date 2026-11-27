@@ -181,6 +181,15 @@
                                     ]
                                 },
                                 {
+                                    "name": "e_info_notification",
+                                    "children": [
+                                        {
+                                            "name": "_Notification",
+                                            "rank": 160
+                                        }
+                                    ]
+                                },
+                                {
                                     "name": "e_info_organization",
                                     "children": [
                                         {
@@ -929,6 +938,10 @@
                 },
                 {
                     "name": "e_info_intangible",
+                    "parent": "e_information"
+                },
+                {
+                    "name": "e_info_notification",
                     "parent": "e_information"
                 },
                 {
@@ -1831,7 +1844,7 @@
                     "name": "background_availability",
                     "description": "Where would you like to be able to use this background?",
                     "type": "checkbox",
-                    "inputOptionValues": "In page headers==header||In ContentBlocks layouts==content||In footer CTAs==footer-cta||In page footers==footer",
+                    "inputOptionValues": "In page headers==header||In ContentBlocks layouts==content||In footer CTAs==footer-cta||In page footers==footer||In notification bars==notification",
                     "defaultValue": "header||content||footer-cta||footer",
                     "properties": [
                         {
@@ -4208,6 +4221,44 @@
                     ]
                 },
                 {
+                    "caption": "Background",
+                    "name": "notification_background",
+                    "description": "Select a background for the notification bar. You can define these backgrounds under Global Content > Backgrounds.",
+                    "type": "listbox",
+                    "inputOptionValues": "@CHUNK notificationSelectBackground",
+                    "defaultValue": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        }
+                    ],
+                    "category": "_Notification",
+                    "sortOrder": 10,
+                    "templates": [
+                        "NotificationBar"
+                    ]
+                },
+                {
+                    "caption": "Size",
+                    "name": "notification_size",
+                    "description": "",
+                    "type": "listbox",
+                    "inputOptionValues": "Mini==mini||Tiny==tiny||Small==small||Medium==||Large==large||Big==big||Huge==huge||Massive==massive",
+                    "defaultValue": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        }
+                    ],
+                    "category": "_Notification",
+                    "sortOrder": 20,
+                    "templates": [
+                        "NotificationBar"
+                    ]
+                },
+                {
                     "caption": "Logo (SVG)",
                     "name": "organization_logo_svg",
                     "description": "You'll likely get the best (sharpest) results when uploading an SVG. Try to keep the aspect ratio around 16:9 for best results.",
@@ -5237,6 +5288,21 @@
                         {
                             "name": "elementStatus",
                             "value": "solid"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "a_information"
+                },
+                {
+                    "name": "notificationSelectBackground",
+                    "description": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
                         },
                         {
                             "name": "elementPreview",
@@ -6395,6 +6461,51 @@
                     "category": "m_information"
                 },
                 {
+                    "name": "notificationBarRow",
+                    "description": "Wrapper for notification bar rows, to decide which template should be used.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
+                },
+                {
+                    "name": "notificationBarRowBasic",
+                    "description": "Basic notification bar, with text, background color and close icon. Closing the bar will dismiss it for a predefined period of time.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
+                },
+                {
+                    "name": "notificationBarRowLink",
+                    "description": "Same as basic, but clickable.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
+                },
+                {
                     "name": "cbLayoutSingleColumnNested",
                     "description": "NB: not referenced directly!",
                     "properties": [
@@ -7095,6 +7206,21 @@
                         {
                             "name": "elementStatus",
                             "value": "solid"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "o_information"
+                },
+                {
+                    "name": "notificationBarOuter",
+                    "description": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
                         },
                         {
                             "name": "elementPreview",
@@ -13195,6 +13321,21 @@
                     "category": "t_global"
                 },
                 {
+                    "name": "NotificationBar",
+                    "icon": "icon-bell-o",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "t_global"
+                },
+                {
                     "name": "Dashboard",
                     "icon": "icon-line-chart",
                     "properties": [
@@ -15805,6 +15946,12 @@
                 "namespace": "formblocks",
                 "type": "textfield",
                 "area": "FormBlocks - CB fields"
+            },
+            {
+                "key": "notification_container_id",
+                "type": "textfield",
+                "area": "Pages",
+                "value": ""
             }
         ]
     },

@@ -18,6 +18,9 @@
                     "name": "e_info_intangible",
                     "parent": "e_information"
                 },{
+                    "name": "e_info_notification",
+                    "parent": "e_information"
+                },{
                     "name": "e_info_organization",
                     "parent": "e_information"
                 },{

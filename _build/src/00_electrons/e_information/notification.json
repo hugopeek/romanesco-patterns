@@ -1,0 +1,53 @@
+{
+    "package": {
+        "elements": {
+            "tvs": [
+                {
+                    "caption": "Background",
+                    "name": "notification_background",
+                    "description": "Select a background for the notification bar. You can define these backgrounds under Global Content > Backgrounds.",
+                    "type": "listbox",
+                    "inputOptionValues": "@CHUNK notificationSelectBackground",
+                    "defaultValue": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        }
+                    ],
+                    "category": "_Notification",
+                    "sortOrder": 10,
+                    "templates": [
+                        "NotificationBar"
+                    ]
+                },{
+                    "caption": "Size",
+                    "name": "notification_size",
+                    "description": "",
+                    "type": "listbox",
+                    "inputOptionValues": "Mini==mini||Tiny==tiny||Small==small||Medium==||Large==large||Big==big||Huge==huge||Massive==massive",
+                    "defaultValue": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "solid"
+                        }
+                    ],
+                    "category": "_Notification",
+                    "sortOrder": 20,
+                    "templates": [
+                        "NotificationBar"
+                    ]
+                }
+            ]
+        },
+        "systemSettings": [
+            {
+                "key": "notification_container_id",
+                "type": "textfield",
+                "area": "Pages",
+                "value": ""
+            }
+        ]
+    }
+}

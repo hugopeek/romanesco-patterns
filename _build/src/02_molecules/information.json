@@ -41,6 +41,45 @@
                         }
                     ],
                     "category": "m_information"
+                },{
+                    "name": "notificationBarRow",
+                    "description": "Wrapper for notification bar rows, to decide which template should be used.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },{
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
+                },{
+                    "name": "notificationBarRowBasic",
+                    "description": "Basic notification bar, with text, background color and close icon. Closing the bar will dismiss it for a predefined period of time.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },{
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
+                },{
+                    "name": "notificationBarRowLink",
+                    "description": "Same as basic, but clickable.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },{
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_information"
                 }
             ],
 

@@ -41,6 +41,19 @@
                         }
                     ],
                     "category": "a_information"
+                },{
+                    "name": "notificationSelectBackground",
+                    "description": "",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },{
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "a_information"
                 }
             ],
 

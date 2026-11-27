@@ -102,6 +102,11 @@
                                         {"name": "_Rating", "rank": 110}
                                     ]
                                 },{
+                                    "name": "e_info_notification",
+                                    "children": [
+                                        {"name": "_Notification", "rank": 160}
+                                    ]
+                                },{
                                     "name": "e_info_organization",
                                     "children": [
                                         {"name": "_Org - Information", "rank": 140},
