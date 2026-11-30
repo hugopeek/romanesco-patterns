@@ -70,6 +70,9 @@ switch ($modx->event->name) {
             'siteURL' => $modx->getOption('site_url'),
             'httpHost' => $modx->getOption('http_host'),
             'cultureKey' => $romanesco->getContextSetting('cultureKey', $modx->resource->get('context_key') ?? 'web', 'en'),
+            
+            'contactPage' => $modx->getOption('romanesco.contact_id'),
+            'sitemapXML' => $modx->getOption('romanesco.sitemap_id'),
 
             // ClientConfig
             'clientType' => $romanesco->getConfigSetting('client_type'),
@@ -190,8 +193,8 @@ switch ($modx->event->name) {
         // Reference the graph object initialized in the Romanesco class
         $graph = &$romanesco->structuredData;
 
-        // Website and Organization are only added on homepage
-        if ($modx->resource->get('id') == $data['siteStart']) {
+        // Website and Organization are only added on home and contact pages
+        if (in_array($modx->resource->get('id'), [ $data['siteStart'],$data['contactPage'] ])) {
             $graph
                 ->webSite()
                 ->identifier($data['siteURL'] . "#website")

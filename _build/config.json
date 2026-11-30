@@ -15455,6 +15455,12 @@
                 "value": "1"
             },
             {
+                "key": "contact_id",
+                "type": "textfield",
+                "area": "Meta",
+                "value": ""
+            },
+            {
                 "key": "sitemap_id",
                 "type": "textfield",
                 "area": "Meta",
