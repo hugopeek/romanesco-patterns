@@ -22,12 +22,17 @@ try {
 
 if (!$romanesco->getConfigSetting('structured_data')) return;
 
+// Don't add breadcrumbs to home page
+if ($modx->getOption('site_start') == $modx->resource->get('id')) {
+    return;
+}
+
 $data = $romanesco->getSchemaOptions();
 $graph = &$romanesco->structuredData;
 
 $crumbs = array($modx->runSnippet('pdoCrumbs', [
     'from' => 0,
-    'to' => $modx->resource->id,
+    'to' => $modx->resource->get('id'),
     'where' => '{"alias_visible:!=":"0"}',
     'return' => 'data'
 ]));
