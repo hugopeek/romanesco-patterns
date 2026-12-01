@@ -11,6 +11,7 @@ New features:
 - Generate favicons internally, using Vips and ImageMagick
 
 Fixes and improvements:
+- Exclude overviews in global footers from the structured data graph
 - Also add structured data for Website and Organization to contact page
 - Add check if AjaxUpload is installed before using Remove hook
 - Avoid HtmlPageDOM plugins messing up non-HTML output

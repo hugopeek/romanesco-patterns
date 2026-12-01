@@ -1,3 +1,5 @@
+[[!If? &subject=`1` &operator=`notempty` &then=`footer` &toPlaceholder=`romanesco.content_area`]]
+
 [[If?
     &subject=`[[getRawTVValue? &tv=`footer_visibility`]]`
     &operator=`is`
@@ -56,3 +58,5 @@
     ]]]]
 </footer>
 `]]
+
+[[!If? &subject=`1` &operator=`notempty` &then=`` &toPlaceholder=`romanesco.content_area`]]

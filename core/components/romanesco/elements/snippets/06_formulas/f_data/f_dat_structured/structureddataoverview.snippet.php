@@ -27,6 +27,10 @@ $romanesco = $modx->romanesco;
 
 if (!$romanesco->getConfigSetting('structured_data')) return;
 
+// Skip overviews rendered from a footer in the global context (set in the
+// footer chunk), so they don't claim the page as a CollectionPage
+if ($modx->getPlaceholder('romanesco.content_area') == 'footer') return;
+
 $data = $romanesco->getSchemaOptions([
     'type' => $modx->getOption('type', $scriptProperties, 'CollectionPage'),
     'uid' => $modx->getOption('uid', $scriptProperties),
