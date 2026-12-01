@@ -46,6 +46,9 @@ if ($data['fieldIdx'] > 0) return;
 $collectionItems = $data['collectionItems'] ?? [];
 $collectionMentions = $data['collectionMentions'] ?? [];
 
+$scriptProperties['description'] = strip_tags($scriptProperties['description']);
+$scriptProperties['abstract'] = strip_tags($scriptProperties['abstract']);
+
 switch ($data['type']) {
     case 'CollectionPage':
         $graph

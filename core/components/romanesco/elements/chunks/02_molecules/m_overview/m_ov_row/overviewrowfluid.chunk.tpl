@@ -16,7 +16,7 @@
 [[structuredDataOverview?
     &type=`ItemPage`
     &name=`[[+pagetitle]]`
-    &description=`[[+description:empty=`[[+introtext:stripForJS]]`]]`
+    &description=`[[+description:empty=`[[+introtext]]`]]`
     &id=`[[+id]]`
     &idx=`[[+idx]]`
     &uid=`[[+unique_idx]]`

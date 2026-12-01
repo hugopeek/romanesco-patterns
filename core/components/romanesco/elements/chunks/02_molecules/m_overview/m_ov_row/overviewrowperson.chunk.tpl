@@ -4,7 +4,7 @@
 [[structuredDataOverview?
     &type=`Person`
     &name=`[[+pagetitle]]`
-    &description=`[[+description:empty=`[[+introtext:stripForJS]]`]]`
+    &description=`[[+description:empty=`[[+introtext]]`]]`
     &jobTitle=`[[+person_jobtitle]]`
     &id=`[[+id]]`
     &idx=`[[+idx]]`

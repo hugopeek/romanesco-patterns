@@ -5,7 +5,7 @@
 [[structuredDataOverview?
     &type=`Article`
     &headline=`[[+longtitle:empty=`[[+pagetitle]]`]]`
-    &abstract=`[[+description:empty=`[[+introtext]]`:stripTags:stripForJS]]`
+    &abstract=`[[+description:empty=`[[+introtext]]`]]`
     &authorId=`[[+author_id]]`
     &authorName=`[[+author_name]]`
     &datePublished=`[[+publishedon]]`
