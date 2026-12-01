@@ -102,8 +102,31 @@ switch ($modx->event->name) {
             'orgType' => 'Organization',
         ];
 
-        // Initialize main types
-        $webPage = Schema::webPage();
+        // Initialize main type
+        $webPage = Schema::webPage()
+            ->identifier($data['url'])
+            ->name($data['longtitle'] ?? $data['pagetitle'])
+            ->description($data['description'] ?? strip_tags($data['introtext']))
+            ->url($data['url'])
+            ->inLanguage($data['cultureKey'])
+            ->isPartOf(Schema::webSite()
+                ->identifier($data['siteURL'] . '#website')
+            )
+        ;
+
+        // Set overview image
+        $image = $modx->resource->getTVValue('overview_img_wide') ?: $modx->resource->getTVValue('overview_img_landscape');
+        $maxThumbWidth = $romanesco->getConfigSetting('max_thumb_width');
+        $imgQuality = $modx->getOption('romanesco.img_quality');
+        if ($image) {
+            $imagePath = $modx->runSnippet('ImagePlus', [
+                'value' => $image,
+                'options' => "w=$maxThumbWidth&q=$imgQuality&zc=1",
+            ]);
+            $webPage->image(Schema::imageObject()
+                ->url($data['siteURL'] . ltrim($imagePath, '/'))
+            );
+        }
 
         // Set appropriate data for each template
         $query = $modx
@@ -126,6 +149,46 @@ switch ($modx->event->name) {
 
             case str_contains($template, 'Article'):
                 $data['pageType'] = 'Article';
+
+                $pubContainer = $modx->getOption('romanesco.publication_container_id');
+                $pubContainer = $modx->getObject(\MODX\Revolution\modResource::class, $pubContainer);
+
+                $authorId = (int)$modx->resource->getTVValue('author_id');
+                $author = $authorId ? $modx->getObject(\MODX\Revolution\modResource::class, $authorId) : null;
+                $readingTime  = (int)$modx->resource->getTVValue('reading_time');
+                
+                $webPage = Schema::article()
+                    ->identifier($data['url'] . "#article")
+                    ->headline($data['longtitle'] ?: $data['pagetitle'])
+                    ->mainEntityOfPage([
+                        '@type' => 'WebPage',
+                        '@id' => $data['url']
+                    ])
+                    ->datePublished($data['publishedon'])
+                    ->dateModified($data['editedon'])                    
+                    ->author(Schema::person()
+                        ->name($author ? $author->get('pagetitle') : $data['siteName'])
+                        ->url($author ? $modx->makeUrl($authorId, null, null, 'full') : $data['siteUrl'])
+                    )
+                ;
+
+                if (is_object($pubContainer)) {
+                    $webPage
+                        ->isPartOf(Schema::blog()
+                        ->identifier($data['siteUrl'] . $pubContainer->get('uri') . '#publications')
+                        ->name($pubContainer->get('pagetitle'))
+                        ->publisher([
+                            '@type' => 'Organization',
+                            '@id' => $data['siteURL'] . '#organization',
+                            'name' => $data['siteName']
+                        ])
+                    );
+                }
+                
+                if ($readingTime) {
+                    $webPage->timeRequired("PT{$readingTime}M");
+                }
+
                 break;
 
             case str_contains($template, 'Person'):
@@ -261,17 +324,7 @@ switch ($modx->event->name) {
             }
         }
 
-        // Web page
-        $webPage
-            ->identifier($data['url'])
-            ->name($data['longtitle'] ?? $data['pagetitle'])
-            ->description($data['description'] ?? strip_tags($data['introtext']))
-            ->url($data['url'])
-            ->inLanguage($data['cultureKey'])
-            ->isPartOf(Schema::webSite()
-                ->identifier($data['siteURL'] . '#website')
-            )
-        ;
+        // Compose graph
         $graph->add($webPage);
 
         // Store options array for reuse
