@@ -102,11 +102,15 @@ switch ($modx->event->name) {
             'orgType' => 'Organization',
         ];
 
+        // Convert MODX timestamps to ISO 8601 for schema.org
+        $data['publishedon'] = $data['publishedon'] ? date('c', strtotime($data['publishedon'])) : '';
+        $data['editedon'] = $data['editedon'] ? date('c', strtotime($data['editedon'])) : $data['publishedon'];
+
         // Initialize main type
         $webPage = Schema::webPage()
             ->identifier($data['url'])
-            ->name($data['longtitle'] ?? $data['pagetitle'])
-            ->description($data['description'] ?? strip_tags($data['introtext']))
+            ->name($data['longtitle'] ?: $data['pagetitle'])
+            ->description($data['description'] ?: $data['introtext'])
             ->url($data['url'])
             ->inLanguage($data['cultureKey'])
             ->isPartOf(Schema::webSite()
@@ -114,19 +118,8 @@ switch ($modx->event->name) {
             )
         ;
 
-        // Set overview image
-        $image = $modx->resource->getTVValue('overview_img_wide') ?: $modx->resource->getTVValue('overview_img_landscape');
-        $maxThumbWidth = $romanesco->getConfigSetting('max_thumb_width');
-        $imgQuality = $modx->getOption('romanesco.img_quality');
-        if ($image) {
-            $imagePath = $modx->runSnippet('ImagePlus', [
-                'value' => $image,
-                'options' => "w=$maxThumbWidth&q=$imgQuality&zc=1",
-            ]);
-            $webPage->image(Schema::imageObject()
-                ->url($data['siteURL'] . ltrim($imagePath, '/'))
-            );
-        }
+        // Main entity for templates that describe a piece of content
+        $article = null;
 
         // Set appropriate data for each template
         $query = $modx
@@ -155,38 +148,53 @@ switch ($modx->event->name) {
 
                 $authorId = (int)$modx->resource->getTVValue('author_id');
                 $author = $authorId ? $modx->getObject(\MODX\Revolution\modResource::class, $authorId) : null;
-                $readingTime  = (int)$modx->resource->getTVValue('reading_time');
-                
-                $webPage = Schema::article()
-                    ->identifier($data['url'] . "#article")
+                $authorUrl = $author ? $modx->makeUrl($authorId, null, null, 'full') : $data['siteURL'];
+                $readingTime = (int)$modx->resource->getTVValue('reading_time');
+
+                // Keep the Article separate from the WebPage, so the latter can
+                // reference it as its main entity
+                $article = Schema::article()
+                    ->identifier($data['url'] . '#article')
                     ->headline($data['longtitle'] ?: $data['pagetitle'])
+                    ->description($data['description'] ?: $data['introtext'])
+                    ->url($data['url'])
                     ->mainEntityOfPage([
                         '@type' => 'WebPage',
                         '@id' => $data['url']
                     ])
                     ->datePublished($data['publishedon'])
-                    ->dateModified($data['editedon'])                    
+                    ->dateModified($data['editedon'])
+                    ->inLanguage($data['cultureKey'])
                     ->author(Schema::person()
+                        ->identifier($authorUrl . '#person')
                         ->name($author ? $author->get('pagetitle') : $data['siteName'])
-                        ->url($author ? $modx->makeUrl($authorId, null, null, 'full') : $data['siteUrl'])
+                        ->url($authorUrl)
                     )
+                    ->publisher([
+                        '@type' => 'Organization',
+                        '@id' => $data['siteURL'] . '#organization',
+                        'name' => $data['siteName']
+                    ])
                 ;
 
+                $webPage->mainEntity(['@id' => $data['url'] . '#article']);
+
                 if (is_object($pubContainer)) {
-                    $webPage
+                    $article
                         ->isPartOf(Schema::blog()
-                        ->identifier($data['siteUrl'] . $pubContainer->get('uri') . '#publications')
-                        ->name($pubContainer->get('pagetitle'))
-                        ->publisher([
-                            '@type' => 'Organization',
-                            '@id' => $data['siteURL'] . '#organization',
-                            'name' => $data['siteName']
-                        ])
-                    );
+                            ->identifier($data['siteURL'] . $pubContainer->get('uri') . '#publications')
+                            ->name($pubContainer->get('pagetitle'))
+                            ->publisher([
+                                '@type' => 'Organization',
+                                '@id' => $data['siteURL'] . '#organization',
+                                'name' => $data['siteName']
+                            ])
+                        )
+                    ;
                 }
-                
+
                 if ($readingTime) {
-                    $webPage->timeRequired("PT{$readingTime}M");
+                    $article->timeRequired("PT{$readingTime}M");
                 }
 
                 break;
@@ -229,17 +237,26 @@ switch ($modx->event->name) {
                 }
 
                 // Get data from TVs
-                $data[] = [
+                $data = array_merge($data, [
                     'personFirstname' => $modx->resource->getTVValue('person_firstname') ?? '',
                     'personLastname' => $modx->resource->getTVValue('person_lastname') ?? '',
                     'personJobtitle' => $modx->resource->getTVValue('person_jobtitle') ?? '',
                     'personEmail' => $modx->resource->getTVValue('contact_email') ?? '',
                     'personPhone' => $modx->resource->getTVValue('contact_phone') ?? '',
-                ];
+                ]);
 
                 $webPage = Schema::profilePage();
                 $webPage
+                    ->identifier($data['url'])
+                    ->name($data['longtitle'] ?: $data['pagetitle'])
+                    ->description($data['description'] ?: $data['introtext'])
+                    ->url($data['url'])
+                    ->inLanguage($data['cultureKey'])
+                    ->isPartOf(Schema::webSite()
+                        ->identifier($data['siteURL'] . '#website')
+                    )
                     ->mainEntity(Schema::person()
+                        ->identifier($data['url'] . '#person')
                         ->name($data['pagetitle'])
                         ->email($data['personEmail'])
                         ->telephone($data['personPhone'])
@@ -251,6 +268,26 @@ switch ($modx->event->name) {
                     )
                 ;
                 break;
+        }
+
+        // Set overview image
+        $image = $modx->resource->getTVValue('overview_img_wide') ?: $modx->resource->getTVValue('overview_img_landscape');
+        $maxThumbWidth = $romanesco->getConfigSetting('max_thumb_width');
+        $imgQuality = $modx->getOption('romanesco.img_quality');
+        if ($image) {
+            $imagePath = $modx->runSnippet('ImagePlus', [
+                'value' => $image,
+                'options' => "w=$maxThumbWidth&q=$imgQuality&zc=1",
+            ]);
+            $imageId = $data['url'] . '#primaryimage';
+            $imageObject = Schema::imageObject()
+                ->identifier($imageId)
+                ->url($data['siteURL'] . ltrim($imagePath, '/'))
+            ;
+            $webPage->image($imageObject);
+            if ($article) {
+                $article->image(['@id' => $imageId]);
+            }
         }
 
         // Reference the graph object initialized in the Romanesco class
@@ -326,6 +363,10 @@ switch ($modx->event->name) {
 
         // Compose graph
         $graph->add($webPage);
+        
+        if ($article) {
+            $graph->add($article);
+        }
 
         // Store options array for reuse
         $romanesco->setSchemaOptions($data);
@@ -337,7 +378,7 @@ switch ($modx->event->name) {
         $data = $romanesco->getSchemaOptions();
 
         // Check if content type is text/html, and not an AJAX response
-        if (!in_array($modx->resource->get('content_type'), [1,11]) || $_REQUEST['mode'] == 'ajax') {
+        if (!in_array($modx->resource->get('content_type'), [1,11]) || ($_REQUEST['mode'] ?? '') == 'ajax') {
             break;
         }
 

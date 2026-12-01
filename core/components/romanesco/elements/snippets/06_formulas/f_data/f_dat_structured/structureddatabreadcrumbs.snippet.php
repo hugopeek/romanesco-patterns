@@ -37,15 +37,15 @@ foreach ($crumbs[0] as $crumb) {
     $crumbItems[] = Schema::listItem()
         ->position($crumb['idx'])
         ->item([
-            '@id' => $data['siteURL'] . $crumb['uri'] . '#breadcrumb',
-            'name' => $crumb['menutitle'] ?? $crumb['pagetitle']
+            '@id' => $data['siteURL'] . $crumb['uri'],
+            'name' => $crumb['menutitle'] ?: $crumb['pagetitle']
         ])
     ;
 }
 
 $graph
     ->breadcrumbList()
-    ->identifier($data['url'] . '#breadcrumbs')
+    ->identifier($data['url'] . '#breadcrumb')
     ->itemListElement($crumbItems)
 ;
 
