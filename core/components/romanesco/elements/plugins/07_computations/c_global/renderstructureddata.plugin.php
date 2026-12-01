@@ -171,9 +171,7 @@ switch ($modx->event->name) {
                         ->url($authorUrl)
                     )
                     ->publisher([
-                        '@type' => 'Organization',
-                        '@id' => $data['siteURL'] . '#organization',
-                        'name' => $data['siteName']
+                        '@id' => $data['siteURL'] . '#organization'
                     ])
                 ;
 
@@ -185,9 +183,7 @@ switch ($modx->event->name) {
                             ->identifier($data['siteURL'] . $pubContainer->get('uri') . '#publications')
                             ->name($pubContainer->get('pagetitle'))
                             ->publisher([
-                                '@type' => 'Organization',
-                                '@id' => $data['siteURL'] . '#organization',
-                                'name' => $data['siteName']
+                                '@id' => $data['siteURL'] . '#organization'
                             ])
                         )
                     ;
@@ -279,7 +275,7 @@ switch ($modx->event->name) {
                 'value' => $image,
                 'options' => "w=$maxThumbWidth&q=$imgQuality&zc=1",
             ]);
-            $imageId = $data['url'] . '#primaryimage';
+            $imageId = $data['url'] . '#image';
             $imageObject = Schema::imageObject()
                 ->identifier($imageId)
                 ->url($data['siteURL'] . ltrim($imagePath, '/'))
@@ -293,17 +289,44 @@ switch ($modx->event->name) {
         // Reference the graph object initialized in the Romanesco class
         $graph = &$romanesco->structuredData;
 
-        // Website and Organization are only added on home and contact pages
-        if (in_array($modx->resource->get('id'), [ $data['siteStart'],$data['contactPage'] ])) {
+        // Website and site owner are added on every page, so references in
+        // other types (e.g. Article publisher) resolve within the same graph
+        $graph
+            ->webSite()
+            ->identifier($data['siteURL'] . "#website")
+            ->name($data['siteName'])
+            ->url($data['siteURL'])
+            ->inLanguage($data['cultureKey'])
+            ->publisher(Schema::{$data['clientType']}()
+                ->identifier($data['siteURL'] . '#' . $data['clientType'])
+            )
+        ;
+
+        if ($data['clientType'] == 'organization') {
             $graph
-                ->webSite()
-                ->identifier($data['siteURL'] . "#website")
+                ->{$data['orgType']}()
+                ->identifier($data['siteURL'] . '#organization')
                 ->name($data['siteName'])
                 ->url($data['siteURL'])
-                ->publisher(Schema::{$data['clientType']}()
-                    ->identifier($data['siteURL'] . '#' . $data['clientType'])
+                ->logo(Schema::imageObject()
+                    ->identifier($data['siteURL'] . "#logo")
+                    ->url($data['siteURL'] . $data['logoPath'])
+                    ->caption($data['siteName'] . " logo")
                 )
             ;
+        }
+        //@todo: Person type is not correct here
+        if ($data['clientType'] == 'person') {
+            $graph
+                ->person()
+                ->identifier($data['siteURL'] . '#person')
+                ->name($data['siteName'])
+                ->url($data['siteURL'])
+            ;
+        }
+
+        // Rich details are only added on home and contact pages
+        if (in_array($modx->resource->get('id'), [ $data['siteStart'],$data['contactPage'] ])) {
             if ($data['clientType'] == 'organization') {
                 $socialConnections = $modx->getCollection(SocialConnect::class, [
                     'parent_id' => 0,
@@ -324,9 +347,6 @@ switch ($modx->event->name) {
 
                 $graph
                     ->{$data['orgType']}()
-                    ->identifier($data['siteURL'] . '#organization')
-                    ->name($data['siteName'])
-                    ->url($data['siteURL'])
                     ->telephone($data['clientPhone'])
                     ->email($data['clientEmail'])
                     ->sameAs($data['sameAs'])
@@ -337,24 +357,12 @@ switch ($modx->event->name) {
                         ->addressCountry($data['clientAddressCountry'])
                         ->postalCode($data['clientAddressPostcode'])
                     )
-                    ->logo(Schema::imageObject()
-                        ->identifier($data['siteURL'] . "#logo")
-                        ->url($data['siteURL'] . $data['logoPath'])
-                        ->caption($data['siteName'] . " logo")
-                    )
-                    ->image(Schema::imageObject()
-                        ->identifier($data['siteURL'] . "#image")
-                        //@todo: which image(s) to fetch here?
-                    )
                 ;
             }
             //@todo: Person type is not correct here
             if ($data['clientType'] == 'person') {
                 $graph
                     ->person()
-                    ->identifier($data['siteURL'] . '#person')
-                    ->name($data['siteName'])
-                    ->url($data['siteURL'])
                     ->telephone($data['clientPhone'])
                     ->email($data['clientEmail'])
                 ;
@@ -363,7 +371,7 @@ switch ($modx->event->name) {
 
         // Compose graph
         $graph->add($webPage);
-        
+
         if ($article) {
             $graph->add($article);
         }
