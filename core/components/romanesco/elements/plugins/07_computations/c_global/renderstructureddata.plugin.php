@@ -90,8 +90,8 @@ switch ($modx->event->name) {
             'pagetitle' => $modx->resource->get('pagetitle') ?? '',
             'longtitle' => $modx->resource->get('longtitle') ?? '',
             'menutitle' => $modx->resource->get('menutitle') ?? '',
-            'description' => $modx->resource->get('description') ?? '',
-            'introtext' => strip_tags($modx->resource->get('introtext')) ?? '',
+            'description' => html_entity_decode($modx->resource->get('description') ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8'),
+            'introtext' => strip_tags(html_entity_decode($modx->resource->get('introtext') ?? '', ENT_QUOTES | ENT_HTML5, 'UTF-8')),
             'url' => $modx->resource->get('id') ? $modx->makeUrl($modx->resource->get('id'), null, null, 'full') : '',
             'context' => $modx->resource->get('context_key') ?? '',
             'publishedon' => $modx->resource->get('publishedon') ?? '',
@@ -225,11 +225,14 @@ switch ($modx->event->name) {
                     $chunk->setContent($urlContent);
                     $chunk->setProperties($resourceFields);
                     $chunk->setCacheable(false);
-                    $data['sameAs'][] = $chunk->process([
+                    $sameAsUrl = $chunk->process([
                         'name' => $connection->get('name'),
                         'title' => $connection->get('title'),
                         'username' => $connection->get('username'),
                     ]);
+                    if (stripos($sameAsUrl, 'mailto:') !== 0) {
+                        $data['sameAs'][] = $sameAsUrl;
+                    }
                 }
 
                 // Get data from TVs
@@ -248,17 +251,22 @@ switch ($modx->event->name) {
                     ->description($data['description'] ?: $data['introtext'])
                     ->url($data['url'])
                     ->inLanguage($data['cultureKey'])
+                    ->dateCreated($data['publishedon'])
+                    ->dateModified($data['editedon'])
                     ->isPartOf(Schema::webSite()
                         ->identifier($data['siteURL'] . '#website')
                     )
                     ->mainEntity(Schema::person()
                         ->identifier($data['url'] . '#person')
+                        ->url($data['url'])
                         ->name($data['pagetitle'])
                         ->email($data['personEmail'])
                         ->telephone($data['personPhone'])
                         ->jobTitle($data['personJobtitle'])
                         ->sameAs($data['sameAs'])
+                        ->worksFor($data['clientType'] == 'organization' ? ['@id' => $data['siteURL'] . '#organization'] : null)
                         ->image(Schema::imageObject()
+                            ->identifier($data['url'] . '#personImage')
                             ->url($data['personImage'])
                         )
                     )
@@ -338,11 +346,14 @@ switch ($modx->event->name) {
                     $chunk = $modx->newObject(modChunk::class);
                     $chunk->setContent($urlContent);
                     $chunk->setCacheable(false);
-                    $data['sameAs'][] = $chunk->process([
+                    $sameAsUrl = $chunk->process([
                         'name' => $connection->get('name'),
                         'title' => $connection->get('title'),
                         'username' => $connection->get('username'),
                     ]);
+                    if (stripos($sameAsUrl, 'mailto:') !== 0) {
+                        $data['sameAs'][] = $sameAsUrl;
+                    }
                 }
 
                 $graph
