@@ -478,6 +478,9 @@
                                 },
                                 {
                                     "name": "m_cont_image"
+                                },
+                                {
+                                    "name": "m_cont_icon"
                                 }
                             ]
                         },
@@ -10974,6 +10977,21 @@
                         }
                     ],
                     "category": "m_cont_heading"
+                },
+                {
+                    "name": "iconLinkSVG",
+                    "description": "Wraps an SVG in a link tag.",
+                    "properties": [
+                        {
+                            "name": "elementStatus",
+                            "value": "review"
+                        },
+                        {
+                            "name": "elementPreview",
+                            "value": ""
+                        }
+                    ],
+                    "category": "m_cont_icon"
                 },
                 {
                     "name": "imageOuter",

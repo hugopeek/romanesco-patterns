@@ -185,6 +185,7 @@ categories:
           - name: m_cont_type
           - name: m_cont_heading
           - name: m_cont_image
+          - name: m_cont_icon
       - name: m_cta
       - name: m_data
       - name: m_feedback
@@ -6425,6 +6426,14 @@ chunks:
       - name: elementPreview
         value: ''
     category: m_cont_heading
+  - name: iconLinkSVG
+    description: 'Wraps an SVG in a link tag.'
+    properties:
+      - name: elementStatus
+        value: review
+      - name: elementPreview
+        value: ''
+    category: m_cont_icon
   - name: imageOuter
     description: ''
     properties:

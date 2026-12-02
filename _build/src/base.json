@@ -256,7 +256,8 @@
                             "children": [
                                 {"name": "m_cont_type"},
                                 {"name": "m_cont_heading"},
-                                {"name": "m_cont_image"}
+                                {"name": "m_cont_image"},
+                                {"name": "m_cont_icon"}
                             ]
                         },{
                             "name": "m_cta"
